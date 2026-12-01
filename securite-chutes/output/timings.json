@@ -64,5 +64,149 @@
         "duree": 7.2
       }
     ]
+  },
+  "fixe": {
+    "fichier": "output/securite_echafaudage_fixe_horizontal.mp4",
+    "duree": 154.54,
+    "scenes": [
+      {
+        "id": "S0",
+        "label": "Ouverture (logo)",
+        "debut": 0,
+        "duree": 2.85
+      },
+      {
+        "id": "S1",
+        "label": "Accroche",
+        "debut": 2.85,
+        "duree": 7.17
+      },
+      {
+        "id": "S2",
+        "label": "Qui peut le monter ?",
+        "debut": 10.02,
+        "duree": 18.86
+      },
+      {
+        "id": "S3",
+        "label": "Avant de commencer",
+        "debut": 28.88,
+        "duree": 9.23
+      },
+      {
+        "id": "S4",
+        "label": "Tuto : le montage en 7 étapes",
+        "debut": 38.11,
+        "duree": 50.33
+      },
+      {
+        "id": "S5",
+        "label": "Avant de monter dessus",
+        "debut": 88.44,
+        "duree": 17.17
+      },
+      {
+        "id": "S6",
+        "label": "Les interdits",
+        "debut": 105.61,
+        "duree": 13.25
+      },
+      {
+        "id": "S7",
+        "label": "Les contrôles",
+        "debut": 118.86,
+        "duree": 11.69
+      },
+      {
+        "id": "S8",
+        "label": "Remonter l'information",
+        "debut": 130.55,
+        "duree": 12.43
+      },
+      {
+        "id": "S9",
+        "label": "Message final",
+        "debut": 142.98,
+        "duree": 4.36
+      },
+      {
+        "id": "S10",
+        "label": "Fin (logo)",
+        "debut": 147.34,
+        "duree": 7.2
+      }
+    ]
+  },
+  "roulant": {
+    "fichier": "output/securite_echafaudage_roulant_horizontal.mp4",
+    "duree": 149.14,
+    "scenes": [
+      {
+        "id": "S0",
+        "label": "Ouverture (logo)",
+        "debut": 0,
+        "duree": 2.85
+      },
+      {
+        "id": "S1",
+        "label": "Accroche",
+        "debut": 2.85,
+        "duree": 6.55
+      },
+      {
+        "id": "S2",
+        "label": "Avant de commencer",
+        "debut": 9.4,
+        "duree": 12.69
+      },
+      {
+        "id": "S3",
+        "label": "Tuto : le montage en 7 étapes",
+        "debut": 22.09,
+        "duree": 51.57
+      },
+      {
+        "id": "S4",
+        "label": "Garde-corps",
+        "debut": 73.66,
+        "duree": 12.65
+      },
+      {
+        "id": "S5",
+        "label": "En service",
+        "debut": 86.31,
+        "duree": 16.21
+      },
+      {
+        "id": "S6",
+        "label": "Déplacer l'échafaudage",
+        "debut": 102.52,
+        "duree": 10.38
+      },
+      {
+        "id": "S7",
+        "label": "Vérifications",
+        "debut": 112.9,
+        "duree": 12.25
+      },
+      {
+        "id": "S8",
+        "label": "Remonter l'information",
+        "debut": 125.15,
+        "duree": 12.43
+      },
+      {
+        "id": "S9",
+        "label": "Message final",
+        "debut": 137.58,
+        "duree": 4.36
+      },
+      {
+        "id": "S10",
+        "label": "Fin (logo)",
+        "debut": 141.94,
+        "duree": 7.2
+      }
+    ]
   }
 }
