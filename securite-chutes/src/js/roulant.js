@@ -67,7 +67,7 @@
       ["S6", "Déplacer l'échafaudage", S6],
       ["S7", "Vérifications", (C2, t) => K.cardsScene(C2, t, { titre: T.verifs_titre, items: T.verifs, bg: "white" })],
       ["S8", "Remonter l'information", (C2, t) => K.remonteeCourte(C2, t, { variant: "roulant" })],
-      ["S9", "Message final", (C2, t) => K.finalScene(C2, t, [T.final_1], P.mandatory(440, "roues"))],
+      ["S9", "Message final", (C2, t) => K.finalScene(C2, t, [T.final_1], P.mandatory(440, "roues"), 5)],
       ["S10", "Fin (logo)", (C2, t) => K.closing(C2, t)],
     ];
   };

@@ -515,7 +515,8 @@
   }
 
   /** Final message: a sign, one or two lines, the logo; centred both ways */
-  function finalScene(C, t, lines, signHTML) {
+  /** minDur: minimum length of the scene, transition to the closing included (0.15 s of cover) */
+  function finalScene(C, t, lines, signHTML, minDur = 0) {
     const { W, H, tl } = C;
     const s = mkScene(C, "bg-white");
     const grp = el("div", "abs", s, { left: 0, top: 0, width: W + "px" });
@@ -535,7 +536,7 @@
     fadeUp(tl, logos, t + 0.3, { y: 24 });
     let c = t + 0.35;
     ts.forEach((n) => { c = read(tl, n, c); });
-    return c + PAUSE;
+    return Math.max(c + PAUSE, t + minDur - 0.15);
   }
 
   /** Closing: rings close in on the logo's own hexagon (size and place measured in the logo file), solid colours */

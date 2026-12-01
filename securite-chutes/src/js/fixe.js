@@ -78,7 +78,7 @@
       ["S6", "Les interdits", (C2, t) => K.cardsScene(C2, t, { titre: T.interdits_titre, items: T.interdits, bg: "white", mode: "interdit", titreClass: "c-rouge" })],
       ["S7", "Les contrôles", (C2, t) => K.cardsScene(C2, t, { titre: T.controles_titre, items: T.controles })],
       ["S8", "Remonter l'information", (C2, t) => K.remonteeCourte(C2, t, { variant: "fixe" })],
-      ["S9", "Message final", (C2, t) => K.finalScene(C2, t, [T.final_1], P.mandatory(440, "garde_corps"))],
+      ["S9", "Message final", (C2, t) => K.finalScene(C2, t, [T.final_1], P.mandatory(440, "garde_corps"), 5)],
       ["S10", "Fin (logo)", (C2, t) => K.closing(C2, t)],
     ];
   };
