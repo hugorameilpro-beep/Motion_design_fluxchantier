@@ -46,9 +46,9 @@
     const s = mkScene(C, "bg-dark");
     const half = (x, bg, title, items, icons) => {
       const p = el("div", "abs", s, { left: x + "px", top: 0, width: W / 2 + "px", height: H + "px", background: bg, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: "110px", gap: "70px" });
-      const h = text(p, title, "t-h1 c-blanc center", { maxW: W / 2 - 120 });
+      const h = text(p, title, "t-h1 c-blanc center", { maxW: W / 2 - 120, group: "ty-h" });   // both headings read together
       const list = el("div", "", p, { display: "flex", flexDirection: "column", gap: "34px", width: W / 2 - 220 + "px" });
-      const g = "ty" + x;
+      const g = "ty-l";                                     // the six labels of both columns come together
       const cells = items.map((it, i) => {
         const cell = el("div", "", list, { display: "flex", alignItems: "center", gap: "40px" });
         const ib = el("div", "", cell, { flex: "none" }); hexBadge(ib, 150, BLANC, P.inHex(icons[i], 150, BLEU, ROUGE, 0.62));
@@ -60,16 +60,12 @@
     const A = half(0, "var(--fonce)", T.hauteur, T.hauteur_items, ["echafaudage", "tremie", "bord_dalle"]);
     const B = half(W / 2, "var(--bleu)", T.plain_pied, T.plain_pied_items, ["sol_encombre", "cable", "glissant"]);
     fit(C, s);
-    let c = t + 0.15, all = c;
-    [A, B].forEach((side) => {
-      c = read(tl, side.h, c);
-      side.cells.forEach((o, i) => pop(tl, o.ib, c - 0.35 + i * 0.1, { from: 0.4, d: 0.35 }));
-      const labs = side.cells.map((o) => o.lab);
-      const full = showAll(tl, labs, c);
-      c = full + K.LABEL;                                   // icon labels: 2 s, then they stay until the end
-      all = Math.max(all, full + need(wordsOf(labs)));
-    });
-    return Math.max(c, all) + PAUSE;
+    // both columns at once: headings, icons and their labels together (no empty half, no icon before its label);
+    // everything stays until the end, held for the reading time of all its words (each label far more than 2 s)
+    const at = t + 0.15, nodes = [A.h, B.h, ...A.cells.map((o) => o.lab), ...B.cells.map((o) => o.lab)];
+    [...A.cells, ...B.cells].forEach((o) => tl.fromTo(o.ib, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" }, at));
+    const full = showAll(tl, nodes, at);
+    return full + Math.max(K.LABEL, need(wordsOf(nodes))) + PAUSE;
   }
 
   /* 4. The rule: collective protection first, the harness last; the guardrail; a closed floor opening */
