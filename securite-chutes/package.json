@@ -1,0 +1,19 @@
+{
+  "name": "securite-chutes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vidéos de sensibilisation sécurité « Chutes de hauteur, chutes de plain-pied et échafaudages » (motion design GSAP, rendu Playwright + ffmpeg)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "render": "node scripts/render.mjs",
+    "stills": "node scripts/render.mjs --stills",
+    "lisibilite": "node scripts/render.mjs --stills 0 --lisibilite",
+    "controle": "node scripts/render.mjs --stills 0 --controle"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

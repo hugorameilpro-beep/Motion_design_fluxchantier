@@ -1,0 +1,209 @@
+{
+  "langue": "fr",
+  "palette": {
+    "bleu": "#004489",
+    "bleu_fonce": "#001F3D",
+    "rouge": "#FA000C",
+    "blanc": "#FFFFFF"
+  },
+  "logos": {
+    "entreprise": "assets/logo_dumez.png",
+    "chantier": "",
+    "synapsis": "assets/logo_synapsis.png",
+    "agrandissement_max": 1.3
+  },
+  "show_synapsis_credit": false,
+  "show_chiffres": false,
+  "show_plinthe_hauteur": true,
+  "systeme_echafaudage": {
+    "nom": "",
+    "a_valider": true,
+    "note": "Aucune notice dans reference/ : séquence de montage générique. Renseignez le nom du système (marque, modèle) et adaptez les étapes à sa notice."
+  },
+  "textes": {
+    "fr": {
+      "commun": {
+        "credit": "Réalisé par Synapsis",
+        "ou": "ou",
+        "fin_texte": "Ensemble, évitons les chutes.",
+        "canal_remontee": { "texte": "Chef d'équipe ou\nresponsable sécurité", "a_valider": true },
+        "chiffres": "Les chutes de hauteur sont l'une\ndes premières causes d'accidents\ndu travail mortels (INRS)",
+        "notice_fil": "Notice du fabricant en priorité.",
+        "notice_systeme": "Notice : {systeme}",
+        "tuto_avertissement": "Montage réservé au personnel formé.\nSuivez la notice du fabricant.",
+        "garde_corps": {
+          "titre": "Le garde-corps",
+          "main_courante": "Main courante",
+          "hauteur": "1 m à 1,10 m",
+          "lisse": "Lisse intermédiaire",
+          "plinthe": "Plinthe",
+          "plinthe_hauteur": "10 à 15 cm"
+        },
+        "remontee_courte": {
+          "titre": "Anomalie ?\nJe m'arrête. Je préviens.",
+          "message": "Signaler, c'est\nprotéger les autres."
+        }
+      },
+      "chutes": {
+        "titre_video": "Chutes de hauteur et de plain-pied : on les évite",
+        "accroche": "Un instant\nd'inattention suffit.",
+        "types": {
+          "hauteur": "Chute de hauteur",
+          "hauteur_items": ["Échafaudage", "Trémie", "Bord de dalle"],
+          "plain_pied": "Chute de plain-pied",
+          "plain_pied_items": ["Sol encombré", "Câble", "Flaque"]
+        },
+        "endroits_titre": "Les endroits à risque",
+        "endroits": [
+          { "id": "tremie", "texte": "Trémies et\nréservations" },
+          { "id": "bord_dalle", "texte": "Bords de dalle" },
+          { "id": "echafaudage", "texte": "Échafaudages" },
+          { "id": "echelle", "texte": "Échelles" },
+          { "id": "escalier", "texte": "Escaliers\nsans rampe" }
+        ],
+        "regle": {
+          "niveau_1": "Protection collective d'abord :\ngarde-corps, plancher, échafaudage",
+          "niveau_2": "Harnais :\nen dernier recours",
+          "tremie": "Fermée : garde-corps\nou plancher fixé."
+        },
+        "causes_titre": "Chutes de plain-pied :\nles causes",
+        "causes": [
+          { "id": "sol_encombre", "texte": "Sol encombré" },
+          { "id": "cable", "texte": "Câbles au sol" },
+          { "id": "glissant", "texte": "Sol glissant\n(boue, eau, gel)" },
+          { "id": "eclairage", "texte": "Mauvais éclairage" },
+          { "id": "precipitation", "texte": "Précipitation" }
+        ],
+        "reflexes_titre": "Les bons réflexes au sol",
+        "reflexes": [
+          { "id": "ranger", "texte": "Je range au fur\net à mesure" },
+          { "id": "passage", "texte": "Je dégage\nles passages" },
+          { "id": "cable_leve", "texte": "Je fixe ou\nje lève les câbles" },
+          { "id": "lampe", "texte": "J'éclaire" },
+          { "id": "nettoyer", "texte": "Je signale et je nettoie\nune zone mouillée" }
+        ],
+        "remontee": {
+          "titre": "À vous de nous prévenir",
+          "etapes": ["Je m'arrête.", "Je ne\npasse pas.", "Je préviens.", "La zone est\nprotégée\nde nouveau."],
+          "exemples_titre": "À signaler",
+          "exemples": [
+            { "id": "balisage_tombe", "texte": "Balisage tombé\nou abîmé" },
+            { "id": "zone_non_balisee", "texte": "Zone non balisée" },
+            { "id": "garde_corps_manquant", "texte": "Garde-corps\nmanquant" },
+            { "id": "tremie_ouverte", "texte": "Trémie ouverte" },
+            { "id": "echafaudage_incomplet", "texte": "Échafaudage\nincomplet" }
+          ],
+          "fort_1": "Un doute ?\nPrévenez-nous, sans hésiter.",
+          "fort_2": "Signaler, c'est\nprotéger les autres.",
+          "jamais": "Ne retirez jamais une protection,\nmême 5 minutes."
+        },
+        "final_1": "Garde-corps, balisage,\npassages dégagés.",
+        "final_2": "On ne passe pas\ndans le doute."
+      },
+      "fixe": {
+        "titre_video": "Échafaudage fixe : bien le monter, bien l'utiliser",
+        "accroche_1": "L'échafaudage\nvous protège…",
+        "accroche_2": "…s'il est\nbien monté.",
+        "qui": {
+          "t1": "Montage, démontage, modification :\npersonnel formé.",
+          "t2": "Sous la direction\nd'une personne compétente.",
+          "t3": "Pas formé ?\nVous n'y touchez pas.",
+          "carte": "Même système, même fabricant :\npas de mélange."
+        },
+        "avant_titre": "Avant de commencer",
+        "avant": [
+          { "id": "notice", "texte": "Notice du fabricant\nou plan de montage" },
+          { "id": "sol_stable", "texte": "Sol stable" },
+          { "id": "pieces", "texte": "Pièces en\nbon état" }
+        ],
+        "tuto": {
+          "titre": "Le montage en 7 étapes",
+          "a_valider": true,
+          "etapes": [
+            "Caler sur sol\nstable et plan.",
+            "Cadres et\ncontreventement.",
+            "Planchers jointifs\net trappe d'accès.",
+            "Garde-corps complets\navant d'y travailler.",
+            "Ancrages prévus\nau plan de montage.",
+            "Afficher la charge\nadmissible.",
+            "Vérification avant\nmise en service."
+          ]
+        },
+        "dessus_titre": "Avant de monter dessus",
+        "dessus": [
+          { "id": "controle", "texte": "Échafaudage\ncontrôlé" },
+          { "id": "garde_corps", "texte": "Garde-corps\ncomplets" },
+          { "id": "plancher", "texte": "Planchers jointifs,\nsans trou" },
+          { "id": "acces", "texte": "Accès par l'échelle\nou l'escalier prévu", "a_valider": true },
+          { "id": "charge", "texte": "Charge respectée" }
+        ],
+        "dessus_message": "Anomalie ?\nJe descends. Je préviens.",
+        "interdits_titre": "Interdit",
+        "interdits": [
+          { "id": "retirer_gc", "texte": "Retirer un\ngarde-corps" },
+          { "id": "retirer_plancher", "texte": "Retirer un plancher\nou un ancrage" },
+          { "id": "surcharger", "texte": "Surcharger" },
+          { "id": "modifier", "texte": "Modifier\nl'échafaudage" },
+          { "id": "sans_controle", "texte": "Monter sans\ncontrôle" }
+        ],
+        "controles_titre": "Les contrôles",
+        "controles": [
+          { "id": "mise_en_service", "texte": "Avant la mise\nen service" },
+          { "id": "jour", "texte": "Chaque jour : état\nde conservation" },
+          { "id": "calendrier", "texte": "Au moins tous\nles 3 mois" },
+          { "id": "intemperies", "texte": "Après intempéries\nou modification", "a_valider": true }
+        ],
+        "final_1": "Échafaudage contrôlé,\nprotections complètes."
+      },
+      "roulant": {
+        "titre_video": "Échafaudage roulant : montage et utilisation",
+        "accroche_1": "Il roule.",
+        "accroche_2": "Il bascule aussi.",
+        "avant_titre": "Avant de commencer",
+        "avant": [
+          { "id": "notice", "texte": "Notice\ndu fabricant" },
+          { "id": "plaque", "texte": "Plaque signalétique :\nhauteur maximale" },
+          { "id": "sol_stable", "texte": "Sol plan\net stable" },
+          { "id": "pieces", "texte": "Pièces en bon état,\nmême système" }
+        ],
+        "tuto": {
+          "titre": "Le montage en 7 étapes",
+          "a_valider": true,
+          "etapes": [
+            "Poser sur un sol\nplan et stable.",
+            "Bloquer les roues.",
+            "Base et\nstabilisateurs prévus.",
+            "Régler la verticalité\n(d'aplomb).",
+            "Monter par étapes,\ngarde-corps d'abord.",
+            "Planchers et\ntrappe d'accès.",
+            "Vérification avant\nla première utilisation."
+          ],
+          "plancher_2m": "Plancher environ\ntous les 2 m"
+        },
+        "service_titre": "En service",
+        "service": [
+          { "id": "roues", "texte": "Roues bloquées\navant de monter" },
+          { "id": "un_plancher", "texte": "Un seul\nplancher chargé" },
+          { "id": "charge", "texte": "Charge admissible\nrespectée" },
+          { "id": "acces", "texte": "Accès par l'escalier\nou l'échelle prévus", "a_valider": true },
+          { "id": "vent", "texte": "Vent trop fort :\non descend", "sous": "Seuil : voir\nla notice" }
+        ],
+        "deplacer": {
+          "interdit": "Personne dessus :\nINTERDIT",
+          "items": [
+            { "id": "arrime", "texte": "Rien de\nnon arrimé" },
+            { "id": "roues", "texte": "Roues bloquées\nde nouveau" }
+          ]
+        },
+        "verifs_titre": "Vérifications",
+        "verifs": [
+          { "id": "mise_en_service", "texte": "Avant la première\nutilisation" },
+          { "id": "jour", "texte": "Chaque jour :\nfeuille à la trappe", "a_valider": true },
+          { "id": "calendrier", "texte": "Au moins tous\nles 3 mois" },
+          { "id": "anomalie", "texte": "Anomalie : consignée,\ncorrigée avant reprise." }
+        ],
+        "final_1": "Roues bloquées,\nprotections complètes."
+      }
+    }
+  }
+}
