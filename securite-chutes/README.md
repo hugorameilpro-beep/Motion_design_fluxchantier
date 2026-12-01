@@ -6,9 +6,9 @@ intérimaires, parfois peu francophones : **visuel, clair, direct, sans jargon**
 
 | Vidéo | Fichier | Durée |
 |---|---|---|
-| 1. « Chutes de hauteur et de plain-pied : on les évite » | [`output/securite_chutes_horizontal.mp4`](output/securite_chutes_horizontal.mp4) | 149,4 s |
-| 2. « Échafaudage fixe : bien le monter, bien l'utiliser » | [`output/securite_echafaudage_fixe_horizontal.mp4`](output/securite_echafaudage_fixe_horizontal.mp4) | 154,5 s |
-| 3. « Échafaudage roulant : montage et utilisation » | [`output/securite_echafaudage_roulant_horizontal.mp4`](output/securite_echafaudage_roulant_horizontal.mp4) | 149,1 s |
+| 1. « Chutes de hauteur et de plain-pied : on les évite » | [`output/securite_chutes_horizontal.mp4`](output/securite_chutes_horizontal.mp4) | 146,9 s |
+| 2. « Échafaudage fixe : bien le monter, bien l'utiliser » | [`output/securite_echafaudage_fixe_horizontal.mp4`](output/securite_echafaudage_fixe_horizontal.mp4) | 155,2 s |
+| 3. « Échafaudage roulant : montage et utilisation » | [`output/securite_echafaudage_roulant_horizontal.mp4`](output/securite_echafaudage_roulant_horizontal.mp4) | 149,8 s |
 
 Format : 1920×1080, 30 i/s, H.264, audio AAC 192 kb/s (stéréo, 48 kHz). Le temps de chaque scène est dans
 [`output/timings.json`](output/timings.json) et s'affiche à la fin de chaque rendu.
@@ -90,7 +90,7 @@ Elles s'appliquent à toutes les scènes et sont vérifiées à chaque rendu.
 | Ordre | Aucun texte n'apparaît pendant la lecture d'un autre. Pas d'écran vide de plus de 0,5 s. Pause fixe de 0,5 s en fin de scène. |
 | Transitions | Toutes identiques : un hexagone bleu qui couvre l'écran puis s'ouvre, en **0,3 s**, sans bande ni tracé résiduel. |
 
-**Pourquoi 149 à 155 s au lieu de 90 à 130 s.** Comme demandé, la lisibilité prime sur la durée. Trois scènes demandent plus de temps que prévu dans le brief :
+**Pourquoi 147 à 155 s au lieu de 90 à 130 s.** Comme demandé, la lisibilité prime sur la durée. Trois scènes demandent plus de temps que prévu dans le brief :
 - **Tutos (50 s)** : 7 étapes de 6 s, plus l'avertissement à lire.
 - **« À vous de nous prévenir » (44 s)** : elle contient :
   - quatre étapes, dont « Je préviens » avec le canal (7 mots, 4,5 s) ;
@@ -112,22 +112,22 @@ Pour se rapprocher de 130 s, il faudrait retirer du texte. Coupes possibles :
 
 Chaque durée inclut la transition vers la scène suivante.
 
-**Vidéo 1 : chutes de hauteur et de plain-pied (149,4 s)**
+**Vidéo 1 : chutes de hauteur et de plain-pied (146,9 s)**
 
 | # | Scène | Début | Durée |
 |---|---|---|---|
 | 0 | Ouverture (logo) | 0,0 s | 2,9 s |
 | 1 | Accroche : un compagnon recule, bascule au bord d'un plancher, arrêt sur image. « Un instant d'inattention suffit. » | 2,9 s | 6,6 s |
-| 2 | Deux types de chutes, écran partagé | 9,5 s | 12,1 s |
-| 3 | Les endroits à risque (5 cartes) | 21,6 s | 13,1 s |
-| 4 | La règle : protection collective d'abord, harnais en dernier recours ; garde-corps en coupe (main courante, lisse intermédiaire, plinthe, 1 m à 1,10 m) ; trémie fermée | 34,6 s | 25,6 s |
-| 5 | Chutes de plain-pied : les causes (5 cartes) | 60,3 s | 13,0 s |
-| 6 | Les bons réflexes au sol (5 cartes) | 73,3 s | 16,1 s |
-| 7 | À vous de nous prévenir. Balisage tombé, puis 4 étapes numérotées, 5 exemples, deux messages forts et « Ne retirez jamais une protection, même 5 minutes. » | 89,4 s | 43,6 s |
-| 8 | Message final + logo | 133,0 s | 9,2 s |
-| 9 | Fin animée du logo | 142,2 s | 7,2 s |
+| 2 | Deux types de chutes, écran partagé | 9,5 s | 9,6 s |
+| 3 | Les endroits à risque (5 cartes) | 19,1 s | 13,1 s |
+| 4 | La règle : protection collective d'abord, harnais en dernier recours ; garde-corps en coupe (main courante, lisse intermédiaire, plinthe, 1 m à 1,10 m) ; trémie fermée | 32,1 s | 25,6 s |
+| 5 | Chutes de plain-pied : les causes (5 cartes) | 57,8 s | 13,0 s |
+| 6 | Les bons réflexes au sol (5 cartes) | 70,8 s | 16,1 s |
+| 7 | À vous de nous prévenir. Balisage tombé, puis 4 étapes numérotées, 5 exemples, deux messages forts et « Ne retirez jamais une protection, même 5 minutes. » | 86,9 s | 43,6 s |
+| 8 | Message final + logo | 130,5 s | 9,2 s |
+| 9 | Fin animée du logo | 139,7 s | 7,2 s |
 
-**Vidéo 2 : échafaudage fixe (154,5 s)**
+**Vidéo 2 : échafaudage fixe (155,2 s)**
 
 | # | Scène | Début | Durée |
 |---|---|---|---|
@@ -137,13 +137,13 @@ Chaque durée inclut la transition vers la scène suivante.
 | 3 | Avant de commencer (3 cartes) | 28,9 s | 9,2 s |
 | 4 | Tuto : le montage en 7 étapes (`a_valider`) | 38,1 s | 50,3 s |
 | 5 | Avant de monter dessus (5 cartes cochées + « Anomalie ? Je descends. Je préviens. ») | 88,4 s | 17,2 s |
-| 6 | Les interdits (5 cartes barrées) | 105,6 s | 13,3 s |
+| 6 | Les interdits (5 cartes barrées) | 105,6 s | 13,2 s |
 | 7 | Les contrôles (4 cartes) | 118,9 s | 11,7 s |
 | 8 | Remonter l'information | 130,6 s | 12,4 s |
-| 9 | Message final + logo | 143,0 s | 4,4 s |
-| 10 | Fin animée du logo | 147,3 s | 7,2 s |
+| 9 | Message final + logo | 143,0 s | 5,0 s |
+| 10 | Fin animée du logo | 148,0 s | 7,2 s |
 
-**Vidéo 3 : échafaudage roulant (149,1 s)**
+**Vidéo 3 : échafaudage roulant (149,8 s)**
 
 | # | Scène | Début | Durée |
 |---|---|---|---|
@@ -154,10 +154,10 @@ Chaque durée inclut la transition vers la scène suivante.
 | 4 | Garde-corps en coupe | 73,7 s | 12,7 s |
 | 5 | En service (5 cartes ; vent : « Seuil : la notice ») | 86,3 s | 16,2 s |
 | 6 | Déplacer l'échafaudage : « Personne dessus : INTERDIT », rien de non arrimé, roues bloquées de nouveau | 102,5 s | 10,4 s |
-| 7 | Vérifications (4 cartes) | 112,9 s | 12,3 s |
+| 7 | Vérifications (4 cartes) | 112,9 s | 12,2 s |
 | 8 | Remonter l'information | 125,2 s | 12,4 s |
-| 9 | Message final + logo | 137,6 s | 4,4 s |
-| 10 | Fin animée du logo | 141,9 s | 7,2 s |
+| 9 | Message final + logo | 137,6 s | 5,0 s |
+| 10 | Fin animée du logo | 142,6 s | 7,2 s |
 
 ## Points à valider (`a_valider`)
 
