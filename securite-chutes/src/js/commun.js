@@ -239,9 +239,10 @@
     let fin = null;
     if (o.fin) {
       const [x, y] = pos(items.length);
+      // contrast rule: red text on white (white on red only in very large bold type)
       const c = el("div", "card", s, { left: x + "px", top: y + "px", width: cw + "px", height: ch + "px", borderRadius: "36px", padding: "22px 30px",
-        background: "var(--rouge)", display: "flex", alignItems: "center", justifyContent: "center" });
-      fin = { c, t: text(c, o.fin, "t-big c-blanc center", { maxW: cw - 60 }) };
+        background: "var(--blanc)", border: "10px solid var(--rouge)", display: "flex", alignItems: "center", justifyContent: "center" });
+      fin = { c, t: text(c, o.fin, "t-big c-rouge center", { maxW: cw - 80 }) };
     }
     return {
       cards, fin,
