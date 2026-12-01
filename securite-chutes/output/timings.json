@@ -67,7 +67,7 @@
   },
   "fixe": {
     "fichier": "output/securite_echafaudage_fixe_horizontal.mp4",
-    "duree": 154.54,
+    "duree": 155.18,
     "scenes": [
       {
         "id": "S0",
@@ -127,12 +127,12 @@
         "id": "S9",
         "label": "Message final",
         "debut": 142.98,
-        "duree": 4.36
+        "duree": 5
       },
       {
         "id": "S10",
         "label": "Fin (logo)",
-        "debut": 147.34,
+        "debut": 147.98,
         "duree": 7.2
       }
     ]
