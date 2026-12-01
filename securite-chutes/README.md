@@ -1,6 +1,6 @@
 # Chutes de hauteur, chutes de plain-pied et échafaudages
 
-Trois vidéos de sensibilisation sécurité en motion design, **sans son**. Elles sont faites pour être projetées
+Trois vidéos de sensibilisation sécurité en motion design, avec **musique de fond et jingles** (aucune voix). Elles sont faites pour être projetées
 sur chantier (accueil sécurité, quart d'heure sécurité). Elles s'adressent à des ouvriers, compagnons et
 intérimaires, parfois peu francophones : **visuel, clair, direct, sans jargon**.
 
@@ -10,7 +10,7 @@ intérimaires, parfois peu francophones : **visuel, clair, direct, sans jargon**
 | 2. « Échafaudage fixe : bien le monter, bien l'utiliser » | [`output/securite_echafaudage_fixe_horizontal.mp4`](output/securite_echafaudage_fixe_horizontal.mp4) | 154,5 s |
 | 3. « Échafaudage roulant : montage et utilisation » | [`output/securite_echafaudage_roulant_horizontal.mp4`](output/securite_echafaudage_roulant_horizontal.mp4) | 149,1 s |
 
-Format : 1920×1080, 30 i/s, H.264, sans piste audio. Le temps de chaque scène est dans
+Format : 1920×1080, 30 i/s, H.264, audio AAC 192 kb/s (stéréo, 48 kHz). Le temps de chaque scène est dans
 [`output/timings.json`](output/timings.json) et s'affiche à la fin de chaque rendu.
 
 Le storyboard (une ligne par scène) est dans [`STORYBOARD.md`](STORYBOARD.md).
@@ -28,6 +28,26 @@ Le storyboard (une ligne par scène) est dans [`STORYBOARD.md`](STORYBOARD.md).
 > **Ces vidéos sont de la sensibilisation, pas une formation au montage.** Les tutos le disent à l'écran : « Montage
 > réservé au personnel formé. Suivez la notice du fabricant. » Le fil rouge « Notice du fabricant en priorité. »
 > reste affiché pendant tout le montage.
+
+## Audio
+
+Le projet `securite-poussieres/` ne contient **aucun audio** : sa vidéo est muette et son rendu ne fait aucun
+mixage. Son mécanisme n'a donc pas pu être repris tel quel. La bande son est **générée par le code**
+([`scripts/audio.mjs`](scripts/audio.mjs)), comme la synthèse déjà présente dans le dépôt (`../scripts/audio.py`).
+Elle ne contient ni fichier externe ni échantillon, et le rendu n'a pas besoin du réseau.
+
+**Droits** : la musique et les jingles sont des compositions originales synthétisées à chaque rendu. Ils sont libres de droits par construction.
+
+| Élément | Choix |
+|---|---|
+| Musique de fond | Calme, sur le thème de la prévention : ré majeur, 66 BPM, accords I – vi – IV – V, nappes douces, basse légère, petit arpège. Environ −29 dBFS RMS, soit 13 dB sous les jingles : discrète, elle ne gêne pas la lecture. |
+| Jingle d'intro | Arpège de marimba montant, puis un accord de cloche, sur l'arrivée du logo Dumez à l'ouverture (début de la première scène de `output/timings.json`). |
+| Jingle de fin | Quatre notes montantes pendant que les cercles se resserrent, puis l'accord résolu quand le logo apparaît, 2,4 s après le début de la dernière scène de `output/timings.json`. |
+| Niveaux | Fondu d'entrée de 1,8 s et de sortie de 2,5 s. Niveau constant le reste du temps, y compris sous les jingles (pas d'atténuation automatique). Crête du mixage à −1 dBFS ; le rendu vérifie qu'il n'y a aucun écrêtage après l'encodage AAC. |
+| Durée | Exactement celle de la vidéo ; le rendu vérifie que l'image et le son ont la même longueur. |
+
+Le mixage est fait par ffmpeg dans le MP4 final (AAC 192 kb/s). Avec `--sans-audio`, le rendu écrit **aussi**
+la version muette, `output/<nom>_muet.mp4`. Ce fichier n'est pas versionné.
 
 ## Base technique
 
@@ -204,13 +224,14 @@ Pour installer ffmpeg :
 npm run dev                                        # aperçu avec curseur : ?video=chutes|fixe|roulant, &t=12.5
 npm run render -- --video chutes                   # une vidéo
 npm run render -- --video all                      # les trois (aussi : --video fixe,roulant)
+npm run render -- --video all --sans-audio         # + les versions muettes (output/<nom>_muet.mp4)
 npm run lisibilite -- --video fixe                 # contrôle de lisibilité seul + planches
 npm run controle -- --video roulant                # contrôle d'anomalies seul (sur le MP4 existant)
 npm run stills -- 12,30.5 --video chutes --scenes  # images clés dans frames/stills/ + temps des scènes
 ```
 
 Le rendu est **déterministe** : la timeline est avancée image par image à 30 i/s, chaque image est capturée,
-puis ffmpeg assemble le MP4 sans piste audio.
+puis ffmpeg assemble le MP4 et y mixe la bande son (AAC 192 kb/s).
 
 ## Contrôles à chaque rendu
 
@@ -234,6 +255,7 @@ Le rendu s'arrête au moindre problème ; `--no-strict` permet de rendre quand m
   - coupure sèche, c'est-à-dire un saut autour d'une transition ;
   - mélange rouge et bleu (violet) ;
   - mouvement pendant la pause de fin de scène.
+- dans le son : aucun écrêtage après l'encodage AAC, même durée pour l'image et le son.
 
 Le seul cas déclaré « attendu » est la fin animée : l'hexagone s'y dessine à la taille réelle de celui du logo.
 

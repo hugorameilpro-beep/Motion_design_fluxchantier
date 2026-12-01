@@ -1,7 +1,8 @@
-// `npm run render -- --video chutes|fixe|roulant|all [--lang fr] [--no-strict]`
+// `npm run render -- --video chutes|fixe|roulant|all [--lang fr] [--no-strict] [--sans-audio]`
 // `npm run render -- --video chutes --stills 3,9.5 [--scenes] [--lisibilite] [--controle]`
 // Deterministic render: seek the GSAP timeline frame by frame at 30 fps, screenshot each frame as PNG, then assemble
-// with ffmpeg (H.264, no audio track). 16:9 only. Every render runs the reading-rules check (strict: the render stops
+// with ffmpeg (H.264), and mix the soundtrack (scripts/audio.mjs: background score + intro and outro jingles timed
+// from output/timings.json) as AAC 192 kb/s. --sans-audio also writes the silent version (<name>_muet.mp4). 16:9 only. Every render runs the reading-rules check (strict: the render stops
 // on a problem), writes one image per text and contact sheets in output/controle/<video>/, then checks the MP4 for
 // anomalies, updates output/timings.json and prints the time of each scene and the points to validate.
 import { chromium } from "playwright";
@@ -10,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { serve, ROOT } from "./serve.mjs";
 import { lisibilite, imagesLecture, planches, controle } from "../../outils-video/controles.mjs";   // shared with securite-bruit and -poussieres
+import { genererAudio } from "./audio.mjs";
 
 const FPS = 30, W = 1920, H = 1080;
 const FILES = { chutes: "securite_chutes_horizontal", fixe: "securite_echafaudage_fixe_horizontal", roulant: "securite_echafaudage_roulant_horizontal" };
@@ -135,10 +137,30 @@ for (const video of todo) {
     }
     await page.close();
   }));
-  const out = path.join(OUT, name + ".mp4");
+  const out = path.join(OUT, name + ".mp4"), muet = path.join(frames, "video.mp4");
   ff(["-framerate", String(FPS), "-i", path.join(frames, "f_%05d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "19",
-    "-pix_fmt", "yuv420p", "-profile:v", "high", "-movflags", "+faststart", "-an", out]);
-  console.log(`  → output/${path.basename(out)} (${(fs.statSync(out).size / 1e6).toFixed(2)} Mo)`);
+    "-pix_fmt", "yuv420p", "-profile:v", "high", "-movflags", "+faststart", "-an", muet]);
+  if (args.includes("--sans-audio")) {
+    fs.copyFileSync(muet, path.join(OUT, name + "_muet.mp4"));
+    console.log(`  → output/${name}_muet.mp4 (version muette)`);
+  }
+  // soundtrack, timed from output/timings.json (written first), exactly as long as the video
+  timings[video] = { fichier: `output/${path.basename(out)}`, duree: +info.duration.toFixed(2), scenes: sceneTimes(info) };
+  fs.writeFileSync(timingsFile, JSON.stringify(timings, null, 2) + "\n");
+  const tj = JSON.parse(fs.readFileSync(timingsFile, "utf8"))[video];
+  const wav = path.join(frames, "audio.wav");
+  const au = genererAudio({ duree: total / FPS, debutFin: tj.scenes[tj.scenes.length - 1].debut, out: wav });
+  ff(["-i", muet, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out]);
+  console.log(`  → output/${path.basename(out)} (${(fs.statSync(out).size / 1e6).toFixed(2)} Mo) ; audio ${au.duree.toFixed(2)} s, crête du mixage ${au.crete.toFixed(1)} dBFS`);
+  {   // no clipping after AAC encoding, and the same length for picture and sound
+    const vd = spawnSync("ffmpeg", ["-hide_banner", "-i", out, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+    const mx = +((vd.match(/max_volume: (-?[\d.]+) dB/) || [])[1]);
+    const dur = (k) => +spawnSync("ffprobe", ["-v", "error", "-select_streams", k, "-show_entries", "stream=duration", "-of", "csv=p=0", out], { encoding: "utf8" }).stdout.trim();
+    const dv = dur("v:0"), da = dur("a:0");
+    const okAudio = mx < 0 && Math.abs(dv - da) < 0.1;
+    if (!okAudio) anomalies++;
+    console.log(`  ${okAudio ? "Audio : OK" : "⚠ Audio"} (crête après AAC ${mx.toFixed(1)} dBFS, image ${dv.toFixed(2)} s, son ${da.toFixed(2)} s)`);
+  }
   {   // anomalies of the new video (page + timeline + pixels)
     const { page } = await openPage(video);
     anomalies += await controle(page, { mp4: out, info, labels: info.labels, attendu: ATTENDU(info.scenes.map((s) => s[0])), outDir: dirCtl, plus: true, seuils: { videMin: 0.5 } });
