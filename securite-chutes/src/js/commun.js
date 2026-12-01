@@ -176,6 +176,8 @@
       <g class="g-et1" stroke="${BLEU}" stroke-width="12" stroke-linecap="round" fill="none">${frameSeg(B, L1)}</g>
       <g class="g-gc1">${gcAt(L1)}</g>
       <g class="g-pl1"><rect x="${L}" y="${L1 - 14}" width="${R - L}" height="16" fill="${BLEU}"/></g>
+      <g class="g-dim2m" stroke="${FONCE}" stroke-width="5" fill="none"><path d="M${L - 60} ${B} V${L1}"/><path d="M${L - 74} ${B} H${L - 46} M${L - 74} ${L1} H${L - 46}"/>
+        <path d="M${L - 70} ${L1 + 18} L${L - 60} ${L1} L${L - 50} ${L1 + 18} M${L - 70} ${B - 18} L${L - 60} ${B} L${L - 50} ${B - 18}"/></g>
       <g class="g-et2" stroke="${BLEU}" stroke-width="12" stroke-linecap="round" fill="none">${frameSeg(L1, L2 - 112)}</g>
       <g class="g-gc2">${gcAt(L2)}</g>
       <g class="g-pl2"><rect x="${L}" y="${L2 - 14}" width="${R - L}" height="16" fill="${BLEU}"/><rect x="${L + 20}" y="${L2 - 16}" width="80" height="20" fill="${BLANC}" stroke="${ROUGE}" stroke-width="5"/>
@@ -212,7 +214,8 @@
     const ch = Math.min(o.maxH || 440, (Y1 - Y0 - (rows - 1) * GAP) / rows);
     const top = Y0 + (Y1 - Y0 - (rows * ch + (rows - 1) * GAP)) / 2;
     const horiz = cw > 700;
-    const IW = horiz ? Math.min(160, Math.floor((ch - 48) / 1.1547)) : rows === 1 ? 190 : ch < 400 ? 130 : 150;
+    const IW = horiz ? Math.min(160, Math.floor((ch - 48) / 1.1547)) : rows === 1 ? 140 : ch < 420 ? 120 : 150;
+    const LCLS = !horiz && rows > 1 ? "t-small" : "t-body";     // two rows of cards: labels at the secondary size (56 px)
     const pos = (k) => {
       const r = Math.floor(k / cols), inRow = Math.min(cols, n - r * cols);
       const left = X0 + (X1 - X0 - (inRow * cw + (inRow - 1) * GAP)) / 2;
@@ -220,16 +223,16 @@
     };
     const cards = items.map((it, k) => {
       const [x, y] = pos(k);
-      const c = el("div", "card", s, { left: x + "px", top: y + "px", width: cw + "px", height: ch + "px", borderRadius: "36px", padding: "22px 26px",
-        display: "flex", flexDirection: horiz ? "row" : "column", alignItems: "center", justifyContent: "center", gap: horiz ? "34px" : "18px", textAlign: horiz ? "left" : "center" });
+      const c = el("div", "card", s, { left: x + "px", top: y + "px", width: cw + "px", height: ch + "px", borderRadius: "36px", padding: "18px 22px",
+        display: "flex", flexDirection: horiz ? "row" : "column", alignItems: "center", justifyContent: "center", gap: horiz ? "34px" : "14px", textAlign: horiz ? "left" : "center" });
       const ib = el("div", "", c, { flex: "none", position: "relative" });
       if (o.mode === "interdit") hexBadge(ib, IW, BLANC, P.inHex(it.id, IW, FONCE, FONCE, 0.5) + P.interditOver(IW));
       else hexBadge(ib, IW, BLANC, P.inHex(it.id, IW, BLEU, ROUGE, 0.62));
       if (o.mode === "check") { const ck = el("div", "abs", ib, { right: "-14px", bottom: "-6px" }); hexBadge(ck, 70, BLEU, P.inHex("check", 70, BLANC, BLANC, 0.7), BLANC); }
       const col = el("div", "", c, { minWidth: 0 });
-      const TW = horiz ? cw - 52 - IW - 34 : cw - 52;
+      const TW = horiz ? cw - 44 - IW - 34 : cw - 44;
       const g = "c" + Math.random().toString(36).slice(2, 8);
-      const lab = text(col, tx(it.texte || it), "t-body c-blanc" + (horiz ? "" : " center"), { maxW: TW, label: true, group: it.sous ? g : null, style: { fontWeight: 800 } });
+      const lab = text(col, tx(it.texte || it), LCLS + " c-blanc" + (horiz ? "" : " center"), { maxW: TW, label: true, group: it.sous ? g : null, style: { fontWeight: 800 } });
       const sub = it.sous ? text(col, it.sous, "t-small c-blanc" + (horiz ? "" : " center"), { maxW: TW, label: true, group: g, style: { marginTop: "10px", fontWeight: 650 } }) : null;
       return { c, ib, parts: [lab, sub].filter(Boolean) };
     });
@@ -484,10 +487,10 @@
     // a missing guardrail on the top level, drawn as a red dashed line; the worker stops at the foot
     art.innerHTML = (fixe ? scaffoldFixeSVG() : scaffoldRoulantSVG())
       + `<path d="${fixe ? "M120 62 H640 M120 114 H640" : "M330 264 H570 M330 314 H570"}" stroke="${ROUGE}" stroke-width="10" stroke-dasharray="16 14"/>
-      <g class="wk" transform="translate(${fixe ? 56 : 120} 840)"><g transform="scale(0.62)">${person({ body: BLEU, ink: FONCE, pose: "stop" })}</g></g>`;
+      <g class="wk" transform="translate(${fixe ? 50 : 70} 840)"><g transform="scale(0.95)">${person({ body: BLEU, ink: FONCE, pose: "stop" })}</g></g>`;
     const missing = fixe ? [...art.querySelectorAll(".g-gc rect")].slice(6) : [...art.querySelectorAll(".g-gc2 rect")];
     missing.forEach((r) => r.setAttribute("opacity", "0"));
-    art.querySelectorAll(".g-verif").forEach((g) => g.setAttribute("opacity", "0"));
+    art.querySelectorAll(".g-verif, .g-dim2m, .g-aplomb").forEach((g) => g.setAttribute("opacity", "0"));
     const RX = 860, RW = W - RX - C.PAD;
     const col = el("div", "abs", s, { left: RX + "px", top: "120px", width: RW + "px", display: "flex", flexDirection: "column", gap: "48px" });
     const t1 = text(col, RC.titre, "t-h1 c-fonce", { maxW: RW });

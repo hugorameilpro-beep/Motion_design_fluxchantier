@@ -105,14 +105,14 @@
         "accroche_1": "L'échafaudage\nvous protège…",
         "accroche_2": "…s'il est\nbien monté.",
         "qui": {
-          "t1": "Montage, démontage, modification :\npersonnel formé.",
-          "t2": "Sous la direction\nd'une personne compétente.",
+          "t1": "Montage, démontage,\nmodification :\npersonnel formé.",
+          "t2": "Sous la direction\nd'une personne\ncompétente.",
           "t3": "Pas formé ?\nVous n'y touchez pas.",
           "carte": "Même système, même fabricant :\npas de mélange."
         },
         "avant_titre": "Avant de commencer",
         "avant": [
-          { "id": "notice", "texte": "Notice du fabricant\nou plan de montage" },
+          { "id": "notice", "texte": "Notice du\nfabricant ou plan\nde montage" },
           { "id": "sol_stable", "texte": "Sol stable" },
           { "id": "pieces", "texte": "Pièces en\nbon état" }
         ],
@@ -134,14 +134,14 @@
           { "id": "controle", "texte": "Échafaudage\ncontrôlé" },
           { "id": "garde_corps", "texte": "Garde-corps\ncomplets" },
           { "id": "plancher", "texte": "Planchers jointifs,\nsans trou" },
-          { "id": "acces", "texte": "Accès par l'échelle\nou l'escalier prévu", "a_valider": true },
+          { "id": "acces", "texte": "Accès par\nl'échelle ou\nl'escalier prévu", "a_valider": true },
           { "id": "charge", "texte": "Charge respectée" }
         ],
-        "dessus_message": "Anomalie ?\nJe descends. Je préviens.",
+        "dessus_message": "Anomalie ?\nJe descends.\nJe préviens.",
         "interdits_titre": "Interdit",
         "interdits": [
           { "id": "retirer_gc", "texte": "Retirer un\ngarde-corps" },
-          { "id": "retirer_plancher", "texte": "Retirer un plancher\nou un ancrage" },
+          { "id": "retirer_plancher", "texte": "Retirer\nun plancher ou\nun ancrage" },
           { "id": "surcharger", "texte": "Surcharger" },
           { "id": "modifier", "texte": "Modifier\nl'échafaudage" },
           { "id": "sans_controle", "texte": "Monter sans\ncontrôle" }
@@ -185,8 +185,8 @@
           { "id": "roues", "texte": "Roues bloquées\navant de monter" },
           { "id": "un_plancher", "texte": "Un seul\nplancher chargé" },
           { "id": "charge", "texte": "Charge admissible\nrespectée" },
-          { "id": "acces", "texte": "Accès par l'escalier\nou l'échelle prévus", "a_valider": true },
-          { "id": "vent", "texte": "Vent trop fort :\non descend", "sous": "Seuil : voir\nla notice" }
+          { "id": "acces", "texte": "Accès par\nl'escalier ou\nl'échelle prévus", "a_valider": true },
+          { "id": "vent", "texte": "Vent trop fort :\non descend", "sous": "Seuil : la notice" }
         ],
         "deplacer": {
           "interdit": "Personne dessus :\nINTERDIT",
@@ -200,7 +200,7 @@
           { "id": "mise_en_service", "texte": "Avant la première\nutilisation" },
           { "id": "jour", "texte": "Chaque jour :\nfeuille à la trappe", "a_valider": true },
           { "id": "calendrier", "texte": "Au moins tous\nles 3 mois" },
-          { "id": "anomalie", "texte": "Anomalie : consignée,\ncorrigée avant reprise." }
+          { "id": "anomalie", "texte": "Anomalie :\nconsignée, corrigée\navant reprise." }
         ],
         "final_1": "Roues bloquées,\nprotections complètes."
       }
