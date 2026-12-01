@@ -162,7 +162,7 @@
         "avant_titre": "Avant de commencer",
         "avant": [
           { "id": "notice", "texte": "Notice\ndu fabricant" },
-          { "id": "plaque", "texte": "Plaque signalétique :\nhauteur maximale" },
+          { "id": "plaque", "texte": "Plaque signalétique :\nhauteur maximale", "a_valider": true },
           { "id": "sol_stable", "texte": "Sol plan\net stable" },
           { "id": "pieces", "texte": "Pièces en bon état,\nmême système" }
         ],

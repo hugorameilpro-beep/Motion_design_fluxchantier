@@ -15,6 +15,16 @@ Format : 1920×1080, 30 i/s, H.264, sans piste audio. Le temps de chaque scène 
 
 Le storyboard (une ligne par scène) est dans [`STORYBOARD.md`](STORYBOARD.md).
 
+> ### À faire valider avant diffusion
+> Ces formulations dépendent du chantier ou du matériel. Elles sont affichées dans les vidéos, mais portent le
+> drapeau `"a_valider": true` dans `config.json` (liste complète plus bas, et à la fin de chaque rendu) :
+> 1. **La séquence de montage** des deux tutos (échafaudage fixe et roulant), générique faute de notice : aucun dossier `reference/`, nom du système (`systeme_echafaudage`) vide.
+> 2. **Le canal de remontée** : « Chef d'équipe ou responsable sécurité » (`textes.fr.commun.canal_remontee`).
+> 3. **« Après intempéries ou modification »** (vidéo fixe, scène « Les contrôles »).
+> 4. **La plaque signalétique « hauteur maximale »** (vidéo roulant, scène « Avant de commencer »).
+>
+> Les accès prévus (échelle ou escalier) et « Chaque jour : feuille à la trappe » sont aussi à faire confirmer.
+
 > **Ces vidéos sont de la sensibilisation, pas une formation au montage.** Les tutos le disent à l'écran : « Montage
 > réservé au personnel formé. Suivez la notice du fabricant. » Le fil rouge « Notice du fabricant en priorité. »
 > reste affiché pendant tout le montage.
@@ -141,6 +151,7 @@ Ces formulations dépendent du chantier ou du matériel. Elles portent le drapea
 | `textes.fr.fixe.tuto` | Les 7 étapes du montage de l'échafaudage fixe |
 | `textes.fr.fixe.dessus[3]` | « Accès par l'échelle ou l'escalier prévu » |
 | `textes.fr.fixe.controles[3]` | « Après intempéries ou modification » |
+| `textes.fr.roulant.avant[1]` | « Plaque signalétique : hauteur maximale » |
 | `textes.fr.roulant.tuto` | Les 7 étapes du montage de l'échafaudage roulant |
 | `textes.fr.roulant.service[3]` | « Accès par l'escalier ou l'échelle prévus » |
 | `textes.fr.roulant.verifs[1]` | « Chaque jour : feuille à la trappe » (pancarte d'état de l'échafaudage) |
