@@ -271,8 +271,11 @@
     const g = cardsIn(C, s, t, o);
     fit(C, s); g.check();
     show(tl, ttl, t + 0.05);
-    const end = g.play(t + 0.15);
-    return end + PAUSE;
+    const end = g.play(t + 0.15) + PAUSE;
+    // the blue cards leave while the blue hexagon of the transition covers the frame (0.15 s): otherwise the
+    // hexagon, of the same blue, merges with them and reads as a big empty panel laid over the cards
+    tl.to([...g.cards.map((o2) => o2.c), ...(g.fin ? [g.fin.c] : [])], { autoAlpha: 0, duration: 0.15, ease: "power1.in" }, end);
+    return end;
   }
 
   /**
