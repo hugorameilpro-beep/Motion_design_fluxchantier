@@ -1,7 +1,7 @@
 {
   "chutes": {
     "fichier": "output/securite_chutes_horizontal.mp4",
-    "duree": 149.38,
+    "duree": 146.88,
     "scenes": [
       {
         "id": "S0",
@@ -19,48 +19,48 @@
         "id": "S2",
         "label": "Deux types de chutes",
         "debut": 9.46,
-        "duree": 12.1
+        "duree": 9.6
       },
       {
         "id": "S3",
         "label": "Endroits à risque",
-        "debut": 21.56,
+        "debut": 19.06,
         "duree": 13.07
       },
       {
         "id": "S4",
         "label": "La règle : protection collective",
-        "debut": 34.63,
+        "debut": 32.13,
         "duree": 25.63
       },
       {
         "id": "S5",
         "label": "Plain-pied : les causes",
-        "debut": 60.26,
+        "debut": 57.76,
         "duree": 13.01
       },
       {
         "id": "S6",
         "label": "Bons réflexes au sol",
-        "debut": 73.27,
+        "debut": 70.77,
         "duree": 16.09
       },
       {
         "id": "S7",
         "label": "À vous de nous prévenir",
-        "debut": 89.36,
+        "debut": 86.86,
         "duree": 43.6
       },
       {
         "id": "S8",
         "label": "Message final",
-        "debut": 132.96,
+        "debut": 130.46,
         "duree": 9.22
       },
       {
         "id": "S9",
         "label": "Fin (logo)",
-        "debut": 142.18,
+        "debut": 139.68,
         "duree": 7.2
       }
     ]
