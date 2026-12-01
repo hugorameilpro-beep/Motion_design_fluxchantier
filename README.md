@@ -15,6 +15,8 @@ Scénario, script, principes de mouvement et sound design : voir [`SCENARIO.md`]
 > **Sensibilisation sécurité « Casque anti-bruit sur chantier » (Dumez, vertical + horizontal + affiche A3) :** voir [`securite-bruit/`](securite-bruit/README.md).
 >
 > **Sensibilisation sécurité « Poussières sur chantier : le masque dans les zones à risque » (Dumez, 16:9) :** voir [`securite-poussieres/`](securite-poussieres/README.md).
+>
+> **Sensibilisation sécurité « Chutes de hauteur, chutes de plain-pied et échafaudages » (Dumez, trois vidéos 16:9) :** voir [`securite-chutes/`](securite-chutes/README.md).
 
 ## Le parcours expliqué (Espace Sous-traitant, sans compte)
 
