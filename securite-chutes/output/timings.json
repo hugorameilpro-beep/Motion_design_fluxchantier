@@ -139,7 +139,7 @@
   },
   "roulant": {
     "fichier": "output/securite_echafaudage_roulant_horizontal.mp4",
-    "duree": 149.14,
+    "duree": 149.78,
     "scenes": [
       {
         "id": "S0",
@@ -199,12 +199,12 @@
         "id": "S9",
         "label": "Message final",
         "debut": 137.58,
-        "duree": 4.36
+        "duree": 5
       },
       {
         "id": "S10",
         "label": "Fin (logo)",
-        "debut": 141.94,
+        "debut": 142.58,
         "duree": 7.2
       }
     ]
