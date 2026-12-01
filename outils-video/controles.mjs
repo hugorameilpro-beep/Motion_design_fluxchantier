@@ -1,4 +1,4 @@
-// Shared quality checks for the motion-design videos, used by securite-bruit and securite-poussieres.
+// Shared quality checks for the motion-design videos, used by securite-bruit, securite-poussieres and securite-chutes.
 //   injecter(page)                    adds lisibilite.js to a loaded page (window.__readability, window.__anomaliesDOM)
 //   lisibilite(page, o)               reading-rules table; returns { bad, rows }
 //   imagesLecture(page, rows, dir, shoot)   one frame in the middle of the reading time of each text
@@ -49,7 +49,8 @@ export async function imagesLecture(page, rows, dir, shoot) {
 /** contact sheets: the PNG of a folder, sorted by name, 16 per sheet (4 × 4 tiles of 480 px) */
 export function planches(srcDir, outDir, label = "planche") {
   const files = fs.readdirSync(srcDir).filter((f) => f.endsWith(".png")).sort();
-  fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(outDir, { recursive: true });                      // only the previous sheets of the same kind are replaced
+  for (const f of fs.readdirSync(outDir)) if (f.startsWith(label + "_") && f.endsWith(".png")) fs.rmSync(path.join(outDir, f));
   const out = [];
   for (let k = 0; k * 16 < files.length; k++) {
     const part = files.slice(k * 16, k * 16 + 16), n = part.length;
@@ -75,7 +76,8 @@ export function anomaliesVideo(mp4, info, o = {}) {
   if (r.status !== 0) throw new Error("ffmpeg n'a pas pu lire " + mp4);
   const buf = r.stdout, frames = Math.floor(buf.length / (N * 3));
   const sc = info.scenes || [];
-  const inTransition = (t) => sc.some(([, start], i) => i > 0 && t >= sc[i - 1][2] - 1e-6 && t < start + 0.45);
+  const TO = info.transOut != null ? info.transOut + 0.02 : 0.45;           // time after the swap at which the transition is over
+  const inTransition = (t) => sc.some(([, start], i) => i > 0 && t >= sc[i - 1][2] - 1e-6 && t < start + TO);
   const sceneAt = (t) => { let s = sc[0]; for (const x of sc) if (t >= x[1]) s = x; return s ? s[0] : ""; };
   const px = (f, i) => { const o3 = (f * N + i) * 3; return [buf[o3], buf[o3 + 1], buf[o3 + 2]]; };
   const isPurple = (R, G, B) => R > 90 && B > 70 && G < 60 && Math.abs(R - B) < 110;
@@ -110,7 +112,7 @@ export function anomaliesVideo(mp4, info, o = {}) {
     ink[f] = inkN / N; purple[f] = purN / N; diff[f] = chg / N; move[f] = mov / N;
   }
   const tt = (f) => f / FPS;
-  runs([...ink].map((v, f) => v < (o.vide ?? 0.012) && !inTransition(tt(f))), Math.round(0.6 * FPS), "écran presque vide",
+  runs([...ink].map((v, f) => v < (o.vide ?? 0.012) && !inTransition(tt(f))), Math.round((o.videMin ?? 0.6) * FPS), "écran presque vide",
     (a, b) => `${Math.round(Math.min(...ink.slice(a, b)) * 1000) / 10} % de pixels utiles`);
   runs([...diff].map((v, f) => v > (o.coupure ?? 0.4) && !inTransition(tt(f))), 1, "coupure sèche", (a) => `${Math.round(diff[a] * 100)} % de l'image change en une image`);
   runs([...purple].map((v) => v > (o.violet ?? 0.004)), 1, "mélange violet", (a, b) => `jusqu'à ${(Math.max(...purple.slice(a, b)) * 100).toFixed(1)} % de pixels violets`);
@@ -128,13 +130,14 @@ export function anomaliesVideo(mp4, info, o = {}) {
 /** DOM + video checks in one report (and frames/controle/rapport.json); returns the number of anomalies */
 export async function controle(page, o) {
   await injecter(page);
-  const dom = await page.evaluate(() => window.__anomaliesDOM(0.1));
+  let dom = await page.evaluate(() => window.__anomaliesDOM(0.1));
+  if (o.plus) dom = dom.concat(await page.evaluate(() => window.__anomaliesPlus(0.1)));   // overlaps, card overflow, residues, off-scene tweens
   const vid = o.mp4 && fs.existsSync(o.mp4) ? anomaliesVideo(o.mp4, o.info, { ...(o.seuils || {}), attendu: o.attendu }) : null;
   const every = [...dom, ...(vid || [])].sort((a, b) => a.from - b.from);
   const all = every.filter((a) => !a.attendu), expected = every.filter((a) => a.attendu);
   const labels = o.labels || {};
   console.log("\n  Contrôle d'anomalies" + (vid ? "" : " (vidéo absente : contrôles de la page seulement)"));
-  console.log("  Vérifié : textes recouverts, lignes tronquées, textes hors cadre" + (vid ? ", écrans presque vides, coupures sèches, mélanges violets, fins de scène qui bougent." : "."));
+  console.log("  Vérifié : textes recouverts, lignes tronquées, textes hors cadre" + (o.plus ? ", chevauchements, débordements de carte, éléments résiduels, animations hors scène" : "") + (vid ? ", écrans presque vides, coupures sèches (sauts), mélanges violets, fins de scène qui bougent." : "."));
   if (!all.length) console.log("  Aucune anomalie.");
   for (const a of all) console.log(`  ⚠ ${cut(a.kind, 20)} ${cut(labels[a.scene] || a.scene || "", 13)} ${a.from.toFixed(2)}–${a.to.toFixed(2)} s  ${a.text ? "« " + a.text.slice(0, 40) + " » " : ""}${a.extra || ""}`);
   for (const a of expected) console.log(`  · attendu : ${a.kind}, ${labels[a.scene] || a.scene} ${a.from.toFixed(2)}–${a.to.toFixed(2)} s (${a.attendu})`);
