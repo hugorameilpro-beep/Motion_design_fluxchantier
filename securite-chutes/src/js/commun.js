@@ -390,7 +390,9 @@
     const nogo = el("div", "abs", scA, { left: AX + 860 + "px", top: AY + 180 + "px" }); hexBadge(nogo, 120, BLANC, P.inHex("passe_pas", 120, ROUGE, ROUGE, 0.7), ROUGE);
     const okB = el("div", "abs", scA, { left: AX + 1240 + "px", top: AY + 70 + "px" }); hexBadge(okB, 150, BLEU, P.inHex("check", 150, BLANC, BLANC, 0.7));
     // the report channel, said on the phone: in a bubble above the worker, read with step 3
-    const bub = el("div", "abs", scA, { left: AX + 300 + "px", top: AY + 10 + "px", background: "var(--bleu)", borderRadius: "28px", padding: "18px 30px 22px" });
+    // beside the worker (on his left, at head height), pointing at his phone: never on the silhouette or the tape
+    const bub = el("div", "abs", scA, { left: 0, top: AY + 140 + "px", background: "var(--bleu)", borderRadius: "28px", padding: "18px 30px 22px" });
+    el("div", "abs", bub, { right: "-26px", top: "34px", width: 0, height: 0, borderTop: "18px solid transparent", borderBottom: "18px solid transparent", borderLeft: "28px solid var(--bleu)" });
     const canal = text(bub, tx(T.commun.canal_remontee), "t-body c-blanc", { maxW: 640, group: "e3" });
     const ICS = ["stop", "passe_pas", "telephone", "protege"];
     const CW = (W - 2 * C.PAD - 3 * 20) / 4, CY = 650, CH = 400;
@@ -416,6 +418,7 @@
     const di = el("div", "", scD, { flex: "none" }); di.innerHTML = P.interdit(380, "retirer_gc");
     const dT = text(scD, R.jamais, "t-h1 c-fonce", { maxW: W - 2 * C.PAD - 460 });
     fit(C, s); ex.check();
+    bub.style.left = AX + 760 - 37 - 50 - bub.offsetWidth + "px";   // right edge 50 px left of the worker (at x 760 when he phones)
     gsap.set([scB, scC, scD, dg, nogo, okB, bub], { autoAlpha: 0 });
     gsap.set(steps.map((o) => o.c), { autoAlpha: 0 });
 
