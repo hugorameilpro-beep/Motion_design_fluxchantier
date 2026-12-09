@@ -1,0 +1,19 @@
+{
+  "name": "tuto-google-vinci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tutoriel vidéo (motion design) : créer un compte Google avec son adresse Vinci, puis se connecter à FluxChantier avec « Continuer avec Google »",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "render": "node scripts/render.mjs",
+    "stills": "node scripts/render.mjs --stills",
+    "lisibilite": "node scripts/render.mjs --stills 0 --lisibilite",
+    "controle": "node scripts/render.mjs --stills 0 --controle"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
