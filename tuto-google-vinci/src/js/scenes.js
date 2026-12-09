@@ -348,9 +348,10 @@
     const img = el("img", "", lc); img.src = "../" + C.cfg.logo; img.alt = "";
     const nm = el("div", "wordmark", chip, { fontSize: "64px" }); nm.textContent = C.cfg.appName;
     const br = el("div", "wordmark", col, { fontSize: "56px", color: "var(--em)" }); br.textContent = C.T.fin_signature;
-    U.drawS(tl, lg, t + 0.1, 1.3);
-    tl.fromTo(chip, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, t + 0.9);
-    tl.fromTo(br, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, t + 1.3);
+    // FluxChantier is on screen from the start while the S draws itself (no near-empty frame, no size change)
+    tl.fromTo(chip, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t + 0.05);
+    U.drawS(tl, lg, t + 0.05, 1.3);
+    tl.fromTo(br, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, t + 1.1);
     const end = t + 4.0;                              // the last image stays on screen
     tl.to({}, { duration: 0.01 }, end - 0.01);
     void H;
