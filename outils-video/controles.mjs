@@ -46,8 +46,9 @@ export async function imagesLecture(page, rows, dir, shoot) {
   console.log(`  ${rows.length} images de lecture dans ${path.relative(process.cwd(), dir) || dir}/`);
 }
 
-/** contact sheets: the PNG of a folder, sorted by name, 16 per sheet (4 × 4 tiles of 480 px) */
-export function planches(srcDir, outDir, label = "planche") {
+/** contact sheets: the PNG of a folder, sorted by name, 16 per sheet (4 × 4 tiles of 480 × 270; tile = { w, h } for
+ *  another frame shape, e.g. { w: 270, h: 480 } for a vertical video) */
+export function planches(srcDir, outDir, label = "planche", tile = { w: 480, h: 270 }) {
   const files = fs.readdirSync(srcDir).filter((f) => f.endsWith(".png")).sort();
   fs.mkdirSync(outDir, { recursive: true });                      // only the previous sheets of the same kind are replaced
   for (const f of fs.readdirSync(outDir)) if (f.startsWith(label + "_") && f.endsWith(".png")) fs.rmSync(path.join(outDir, f));
@@ -55,10 +56,10 @@ export function planches(srcDir, outDir, label = "planche") {
   for (let k = 0; k * 16 < files.length; k++) {
     const part = files.slice(k * 16, k * 16 + 16), n = part.length;
     const inputs = part.flatMap((f) => ["-i", path.join(srcDir, f)]);
-    const scale = part.map((_, j) => `[${j}]scale=480:-1[v${j}]`).join(";");
-    const layout = part.map((_, j) => `${(j % 4) * 480}_${Math.floor(j / 4) * 270}`).join("|");
+    const scale = part.map((_, j) => `[${j}]scale=${tile.w}:${tile.h}[v${j}]`).join(";");
+    const layout = part.map((_, j) => `${(j % 4) * tile.w}_${Math.floor(j / 4) * tile.h}`).join("|");
     const file = path.join(outDir, `${label}_${String(k + 1).padStart(2, "0")}.png`);
-    const fc = n === 1 ? `[0]scale=480:-1` : `${scale};${part.map((_, j) => `[v${j}]`).join("")}xstack=inputs=${n}:layout=${layout}:fill=gray`;
+    const fc = n === 1 ? `[0]scale=${tile.w}:${tile.h}` : `${scale};${part.map((_, j) => `[v${j}]`).join("")}xstack=inputs=${n}:layout=${layout}:fill=gray`;
     const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", fc, "-frames:v", "1", file]);
     if (r.status === 0) out.push(file);
   }

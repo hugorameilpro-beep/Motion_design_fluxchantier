@@ -76,11 +76,12 @@ function aValider(o, p = "", out = []) {
   }
   return out;
 }
+const TILE = (format) => (format === "vertical" ? { w: 270, h: 480 } : { w: 480, h: 270 });   // contact-sheet tile shape
 async function readability(page, info, dir) {
   const r = await lisibilite(page, { labels: info.labels });
   const lect = path.join(ROOT, "frames", "lecture", info.format);
   await imagesLecture(page, r.rows, lect, shoot);
-  planches(lect, dir, "planche_lecture");
+  planches(lect, dir, "planche_lecture", TILE(info.format));
   return r.bad;
 }
 // anomalies accepted on purpose (shown as "attendu", not counted)
@@ -145,7 +146,7 @@ for (const format of todo) {
   const sheet = path.join(ROOT, "frames", "video", format);
   fs.rmSync(sheet, { recursive: true, force: true }); fs.mkdirSync(sheet, { recursive: true });
   ff(["-i", out, "-vf", "fps=1", path.join(sheet, "v_%03d.png")]);
-  planches(sheet, dirCtl, "planche_video");
+  planches(sheet, dirCtl, "planche_video", TILE(format));
   const tr = path.join(ROOT, "frames", "transitions", format);
   fs.rmSync(tr, { recursive: true, force: true }); fs.mkdirSync(tr, { recursive: true });
   for (const [k, [, start]] of info.scenes.entries()) {
@@ -153,7 +154,7 @@ for (const format of todo) {
     for (const [j, dt] of [-0.25, -0.1, 0.0, 0.1, 0.25].entries())
       ff(["-ss", (start + dt).toFixed(3), "-i", out, "-frames:v", "1", path.join(tr, `t${String(k).padStart(2, "0")}_${j}.png`)]);
   }
-  planches(tr, dirCtl, "planche_transitions");
+  planches(tr, dirCtl, "planche_transitions", TILE(format));
   timings[format] = { fichier: `output/${path.basename(out)}`, duree: +info.duration.toFixed(2), scenes: sceneTimes(info) };
   summary.push(info);
 }
