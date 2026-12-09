@@ -1,0 +1,182 @@
+{
+  "horizontal": {
+    "fichier": "output/tuto_google_vinci_horizontal.mp4",
+    "duree": 97.83,
+    "scenes": [
+      {
+        "id": "S0",
+        "label": "Ouverture",
+        "debut": 0,
+        "duree": 5.46
+      },
+      {
+        "id": "S1",
+        "label": "Accroche",
+        "debut": 5.46,
+        "duree": 8.46
+      },
+      {
+        "id": "S2",
+        "label": "Avant de commencer",
+        "debut": 13.92,
+        "duree": 7.96
+      },
+      {
+        "id": "S3",
+        "label": "Étape 1 : la page de création",
+        "debut": 21.88,
+        "duree": 5.66
+      },
+      {
+        "id": "S4",
+        "label": "Étape 2 : prénom et nom",
+        "debut": 27.54,
+        "duree": 7.96
+      },
+      {
+        "id": "S5",
+        "label": "Étape 3 : naissance et genre",
+        "debut": 35.5,
+        "duree": 5.9
+      },
+      {
+        "id": "S6",
+        "label": "Étape 4 : adresse Vinci",
+        "debut": 41.4,
+        "duree": 5.92
+      },
+      {
+        "id": "S7",
+        "label": "Étape 5 : le code par mail",
+        "debut": 47.32,
+        "duree": 9.39
+      },
+      {
+        "id": "S8",
+        "label": "Étape 6 : mot de passe",
+        "debut": 56.71,
+        "duree": 7.47
+      },
+      {
+        "id": "S9",
+        "label": "Étape 7 : compte créé",
+        "debut": 64.18,
+        "duree": 4.66
+      },
+      {
+        "id": "S10",
+        "label": "Étape 8 : Continuer avec Google",
+        "debut": 68.84,
+        "duree": 9.14
+      },
+      {
+        "id": "S11",
+        "label": "Si ça bloque",
+        "debut": 77.98,
+        "duree": 10.14
+      },
+      {
+        "id": "S12",
+        "label": "Message final",
+        "debut": 88.12,
+        "duree": 5.71
+      },
+      {
+        "id": "S13",
+        "label": "Fin (logo)",
+        "debut": 93.83,
+        "duree": 4
+      }
+    ]
+  },
+  "vertical": {
+    "fichier": "output/tuto_google_vinci_vertical.mp4",
+    "duree": 97.83,
+    "scenes": [
+      {
+        "id": "S0",
+        "label": "Ouverture",
+        "debut": 0,
+        "duree": 5.46
+      },
+      {
+        "id": "S1",
+        "label": "Accroche",
+        "debut": 5.46,
+        "duree": 8.46
+      },
+      {
+        "id": "S2",
+        "label": "Avant de commencer",
+        "debut": 13.92,
+        "duree": 7.96
+      },
+      {
+        "id": "S3",
+        "label": "Étape 1 : la page de création",
+        "debut": 21.88,
+        "duree": 5.66
+      },
+      {
+        "id": "S4",
+        "label": "Étape 2 : prénom et nom",
+        "debut": 27.54,
+        "duree": 7.96
+      },
+      {
+        "id": "S5",
+        "label": "Étape 3 : naissance et genre",
+        "debut": 35.5,
+        "duree": 5.9
+      },
+      {
+        "id": "S6",
+        "label": "Étape 4 : adresse Vinci",
+        "debut": 41.4,
+        "duree": 5.92
+      },
+      {
+        "id": "S7",
+        "label": "Étape 5 : le code par mail",
+        "debut": 47.32,
+        "duree": 9.39
+      },
+      {
+        "id": "S8",
+        "label": "Étape 6 : mot de passe",
+        "debut": 56.71,
+        "duree": 7.47
+      },
+      {
+        "id": "S9",
+        "label": "Étape 7 : compte créé",
+        "debut": 64.18,
+        "duree": 4.66
+      },
+      {
+        "id": "S10",
+        "label": "Étape 8 : Continuer avec Google",
+        "debut": 68.84,
+        "duree": 9.14
+      },
+      {
+        "id": "S11",
+        "label": "Si ça bloque",
+        "debut": 77.98,
+        "duree": 10.14
+      },
+      {
+        "id": "S12",
+        "label": "Message final",
+        "debut": 88.12,
+        "duree": 5.71
+      },
+      {
+        "id": "S13",
+        "label": "Fin (logo)",
+        "debut": 93.83,
+        "duree": 4
+      }
+    ]
+  }
+}
