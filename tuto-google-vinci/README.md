@@ -73,13 +73,29 @@ Elles sont vérifiées à chaque rendu.
 | Temps | Texte immobile au moins **max(2,5 s ; 0,5 s par mot + 1 s)**. Les étiquettes restent jusqu'à la fin de la scène. |
 | Ordre | Aucun texte n'apparaît pendant la lecture d'un autre. Pas d'écran vide de plus de 0,5 s. Pause fixe de 0,5 s en fin de scène. |
 
-**Durée** : environ 98 s au lieu des 60 à 80 s visés. Les temps de lecture imposés allongent surtout l'ouverture
+**Durée** : 97,8 s au lieu des 60 à 80 s visés. Les temps de lecture imposés allongent surtout l'ouverture
 (titre de 6 mots), l'accroche (deux phrases), « Avant de commencer » et « Si ça bloque » (deux phrases longues lues
 l'une après l'autre). Pour raccourcir, il faudrait retirer du texte.
 
 ## Déroulé et temps de chaque scène
 
-<!-- TEMPS -->
+| # | Scène | Début | Durée | À l'écran |
+|---|---|---|---|---|
+| 0 | Ouverture | 0,0 s | 5,5 s | Logo FluxChantier, « Se connecter avec son adresse Vinci » |
+| 1 | Accroche | 5,5 s | 8,5 s | « Un compte Google avec votre adresse Vinci. » puis « Une seule fois. » |
+| 2 | Avant de commencer | 13,9 s | 8,0 s | « Votre boîte mail Vinci ouverte. » « Le code arrive dessus. » |
+| 3 | Étape 1 : la page de création | 21,9 s | 5,7 s | La barre d'adresse se tape : `lien_creation` |
+| 4 | Étape 2 : prénom et nom | 27,5 s | 8,0 s | « Alex » et « Martin » tapés, puis Suivant ; étiquette « Nom : facultatif » |
+| 5 | Étape 3 : naissance et genre | 35,5 s | 5,9 s | Gabarit « JJ / Mois / AAAA » et « Genre », puis Suivant |
+| 6 | Étape 4 : adresse Vinci | 41,4 s | 5,9 s | « Adresse e-mail ou numéro de téléphone » : adresse fictive tapée, puis Suivant |
+| 7 | Étape 5 : le code par mail | 47,3 s | 9,4 s | Mail reçu avec un code fictif, « Recopiez-le. », code tapé, Suivant (`a_valider`) |
+| 8 | Étape 6 : mot de passe | 56,7 s | 7,5 s | Mot de passe masqué, confirmation, case « Afficher le mot de passe » ; étiquette « Lettres, chiffres, symboles » |
+| 9 | Étape 7 : compte créé | 64,2 s | 4,7 s | Carte « Alex Martin », adresse fictive, coche |
+| 10 | Étape 8 : Continuer avec Google | 68,8 s | 9,1 s | Bouton « Continuer avec Google » (pastille générique), puis la liste : 2 comptes grisés, la ligne Vinci surlignée |
+| 11 | Si ça bloque | 78,0 s | 10,1 s | Compte déjà existant ; pas de code : indésirables (`a_valider`) ; aide si `contact_aide` est rempli |
+| 12 | Message final | 88,1 s | 5,7 s | « Un compte, une adresse : vous êtes connecté. » |
+| 13 | Fin (logo) | 93,8 s | 4,0 s | Le S Synapsis se dessine, avec FluxChantier et Synapsis |
+| | **Total** | | **97,8 s** | Même durée en vertical (97,8 s). |
 
 ## Contrôles à chaque rendu
 
