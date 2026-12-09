@@ -1,0 +1,77 @@
+{
+  "langue": "fr",
+  "appName": "FluxChantier",
+  "logo": "assets/logo_fluxchantier.png",
+  "logo_synapsis": "assets/logo_synapsis_transparent.png",
+  "lien_creation": "accounts.google.com/signup",
+  "contact_aide": { "texte": "", "a_valider": true, "note": "Vide par défaut : la ligne « Besoin d'aide » n'est affichée que si ce champ est rempli." },
+  "donnees_fictives": {
+    "prenom": "Alex",
+    "nom": "Martin",
+    "email": "alex.martin@vinci-construction.com",
+    "code": "482 913",
+    "autres_comptes": [
+      { "nom": "Compte personnel", "email": "perso@example.com" },
+      { "nom": "Autre compte", "email": "autre@example.org" }
+    ]
+  },
+  "textes": {
+    "fr": {
+      "titre": "Se connecter avec\nson adresse Vinci",
+      "accroche_1": "Un compte Google\navec votre adresse Vinci.",
+      "accroche_2": "Une seule fois.",
+      "avant_1": "Votre boîte mail\nVinci ouverte.",
+      "avant_2": "Le code arrive dessus.",
+      "etapes": [
+        { "texte": "Ouvrez la page de\ncréation de compte." },
+        { "texte": "Écrivez votre prénom\net votre nom.", "etiquette": "Nom : facultatif" },
+        { "texte": "Date de naissance\net genre." },
+        { "texte": "Saisissez votre\nadresse Vinci." },
+        { "texte": "Google vous envoie\nun code par mail.", "texte_2": "Recopiez-le.", "a_valider": true,
+          "note": "Pas de capture de référence pour cet écran : à vérifier sur un vrai parcours." },
+        { "texte": "Créez un\nmot de passe.", "etiquette": "Lettres, chiffres, symboles" },
+        { "texte": "Votre compte Google\nest créé." },
+        { "texte": "Sur FluxChantier,\ncliquez sur\n« Continuer\navec Google ».", "texte_2": "Choisissez votre\ncompte Vinci." }
+      ],
+      "bloque": {
+        "existant": "Compte déjà existant ?\nConnectez-vous avec\ncette adresse.",
+        "indesirables": { "texte": "Pas de code ?\nRegardez\nles indésirables.", "a_valider": true },
+        "aide": { "texte": "Besoin d'aide :", "a_valider": true }
+      },
+      "final": "Un compte, une adresse :\nvous êtes connecté.",
+      "fin_signature": "Synapsis",
+      "maquettes": {
+        "_info": "Textes décoratifs des écrans redessinés (petits, dans la maquette). L'instruction lisible est toujours à côté, en grand. Aucune marque reproduite : « Compte Google » est écrit en texte.",
+        "marque": "Compte Google",
+        "suivant": "Suivant",
+        "creer_titre": "Créer un compte",
+        "nom_sous_titre": "Saisissez votre nom",
+        "prenom": "Prénom",
+        "nom": "Nom (facultatif)",
+        "infos_titre": "Informations générales",
+        "infos_sous_titre": "Date de naissance et genre",
+        "jour": "JJ",
+        "mois": "Mois",
+        "annee": "AAAA",
+        "genre": "Genre",
+        "email_titre": "Votre adresse e-mail",
+        "email_champ": "Adresse e-mail ou numéro de téléphone",
+        "code_titre": "Validez votre adresse e-mail",
+        "code_champ": "Saisissez le code",
+        "mail_boite": "Boîte de réception",
+        "mail_vide": "Aucun nouveau message",
+        "mail_de": "Compte Google",
+        "mail_objet": "Votre code de validation",
+        "mdp_titre": "Créez un mot de passe",
+        "mdp_champ": "Mot de passe",
+        "mdp_confirmer": "Confirmer",
+        "mdp_afficher": "Afficher le mot de passe",
+        "cree_titre": "Votre compte est prêt",
+        "fc_titre": "Connexion",
+        "fc_bouton": "Continuer avec Google",
+        "choix_titre": "Choisissez un compte",
+        "choix_sous_titre": "pour continuer vers FluxChantier"
+      }
+    }
+  }
+}
